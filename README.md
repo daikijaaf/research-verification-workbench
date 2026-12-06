@@ -34,9 +34,14 @@ their measured results as prototype evidence (not production results):
 
 - [multi-agent-langgraph-lab](https://github.com/daikijaaf/multi-agent-langgraph-lab):
   a LangGraph deliberation pipeline (planner, research / analysis /
-  critique workers, judge). On 6 research tasks it scored 10.0/10
-  against a single-agent baseline of 8.83/10, with the entire edge in
-  premise checking, at 5 times the call cost.
+  critique workers, judge). Across 6 research tasks, its structural
+  comparison of two templates scored the pipeline template 10.0/10
+  against the single-agent template's 8.83/10. The difference sits
+  in premise checking and follows from the templates' construction
+  (the single-agent critique is a single fixed line, and
+  premise-check points are awarded by count), so it is not a
+  measured effect of role separation. The pipeline costs 5 times
+  the calls of the single-agent template.
 - [rag-eval-lab](https://github.com/daikijaaf/rag-eval-lab):
   a retrieval evaluation lab. On a 12-document corpus, all retrieval
   modes saturated at Recall@5 1.000, and query rewrite slightly
@@ -52,8 +57,10 @@ their measured results as prototype evidence (not production results):
 - One product name, one persona set (P1 to P3), one set of
   illustrative figures, used unchanged in all four documents.
 - Business objectives in the BRD are numbered BO-1 to BO-4. The PRD
-  carries a traceability table mapping each objective to functional
-  requirements (FR-01 to FR-12).
+  carries a traceability table that accounts for every functional
+  requirement (FR-01 to FR-12): each maps to a business objective,
+  except FR-12, which the table lists with its derivation from BRD
+  scope and the non-functional requirements instead.
 - Each PRD requirement names the SDD module (M1 to M7) that realizes
   it. Each SDD module names the TSD section that specifies it.
 - Metrics quoted in the SDD and TSD are the prototypes' measured

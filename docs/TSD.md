@@ -326,7 +326,7 @@ measured on small corpora and demo sites, not production targets.
 
 | Area | Prototype baseline |
 | --- | --- |
-| Deliberation quality | 10.0/10 against single-agent 8.83/10 across 6 tasks; edge in premise checking |
+| Deliberation quality | 10.0/10 against single-agent 8.83/10 across 6 tasks; structural comparison of two templates (the single-agent critique is a fixed line and premise-check points are awarded by count), so the difference reflects template construction, not a measured effect of role separation |
 | Deliberation cost | About 5 times the call equivalents of single-agent (30 against 6 across the 6 tasks) |
 | Retrieval | Recall@5 1.000 for all modes on a 12-document corpus (saturated; not a production expectation); query rewrite MRR 0.986 against 1.000 |
 | Browser tasks | Passing tasks completed in 4 steps (61/200 TEU) and 2 steps (27/200 TEU); impossible goal stopped after 3 repeated failures (42/200 TEU) |

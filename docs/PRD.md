@@ -174,8 +174,19 @@ version 1; the console is responsive down to tablet width.
 | --- | --- |
 | BO-1: Reduce gathering and verification hours by 40 percent | FR-01, FR-02, FR-03, FR-07 |
 | BO-2: 100 percent of finalized reports pass a recorded human approval gate | FR-06 |
-| BO-3: 100 percent of verification results carry primary-source citations and an audit record | FR-03, FR-05, FR-07, FR-09, FR-10 |
+| BO-3: 100 percent of verification results carry primary-source citations and an audit record | FR-03, FR-04, FR-05, FR-07, FR-09, FR-10, FR-11 |
 | BO-4: Cost measured for 100 percent of runs and kept within per-task caps | FR-08, FR-09 |
+| No business objective (derived requirement) | FR-12, derived from BRD scope section 4.1 (a web console and an API for integration with the team's existing tools) and from NFR-5. The API is an access channel to the same functions the objectives measure; it introduces no objective of its own. |
+
+Two of the mappings above need their reasoning stated. FR-04
+traces to BO-3 because the critique note and the judge verdict
+with reasons are part of the audit record BO-3 requires for every
+run, and premise checking guards the quality of what is cited.
+FR-11 traces to BO-3 because citation provenance depends on
+keeping gathered content separate from the reference corpus (SDD
+section 5.4); FR-11 also derives from NFR-3 (data handling) as a
+safety requirement, and is listed under BO-3 for its provenance
+role, not as a labor or cost measure.
 
 User stories trace as follows: US-1 to FR-01 and FR-02; US-2 to
 FR-02 and FR-10; US-3 to FR-06; US-4 to FR-05, FR-07 and FR-10;

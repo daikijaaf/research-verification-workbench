@@ -172,10 +172,18 @@ The planner does not invent subtasks per run. Roles are fixed
 (research, analysis, critique, judge) and the planner only attaches
 the task criteria. Reason: fixed roles make runs comparable,
 auditable and testable; the prototype (multi-agent-langgraph-lab)
-used fixed roles and its measured edge over a single agent came
-from the critique role's premise checking, not from decomposition.
-Dynamic decomposition would add a failure mode (a badly decomposed
-task) without evidence of benefit.
+used fixed roles, and in its comparison the pipeline template
+scored higher than the single-agent template, with the difference
+located in the critique role's premise checking, not in
+decomposition. That comparison is structural, not a measured
+effect of role separation: it compares two templates, the
+single-agent template's critique output is a single fixed line,
+and the scoring rubric awards premise-check points by count, so
+the score gap follows from how the two templates are built. The
+design basis taken from the prototype is therefore the structure
+(a designated critique role, scored on every run), not the size
+of the gap. Dynamic decomposition would add a failure mode (a
+badly decomposed task) without evidence of benefit.
 
 ### D2. The verifier is independent of the agents it checks
 
@@ -216,8 +224,14 @@ should not be imposed on it.
 
 The full pipeline costs about 5 times the calls of a single agent
 (prototype result, multi-agent-langgraph-lab). Reason for keeping
-it anyway: the measured gain was in premise checking, which is the
-failure mode this product exists to catch. Reason for making it
+it anyway: in the prototype's structural comparison, the score
+difference between the two templates sat in premise checking,
+which is the failure mode this product exists to catch. As stated
+in D1, that difference is a property of the two templates (the
+single-agent critique is a fixed line), not a measured effect of
+the pipeline, so the reason for keeping the full pipeline is the
+structure itself: premise checking happens on every run, by a
+role assigned to nothing else. Reason for making it
 configurable: for low-stakes gathering tasks, a tenant may choose
 the single-agent path, and the choice, with its cost difference,
 is recorded per template.
@@ -238,6 +252,6 @@ public prototypes, not production measurements.
 
 | Prototype | Measured result | Where it shapes this design |
 | --- | --- | --- |
-| multi-agent-langgraph-lab | Deliberation scored 10.0/10 against single-agent 8.83/10 across 6 tasks; edge entirely in premise checking; 5 times the call cost; failure injection recovered and completed | D1, D6; M1 role design; TSD evaluation baseline |
+| multi-agent-langgraph-lab | Structural comparison of two templates across 6 tasks: pipeline template 10.0/10, single-agent template 8.83/10; the difference sits in premise checking and follows from the templates' construction (single-agent critique is a fixed line; premise-check points are awarded by count), so it is not a measured effect of role separation; the numbers reproduce exactly on re-runs; 5 times the call cost; failure injection recovered and completed | D1, D6; M1 role design; TSD evaluation baseline |
 | rag-eval-lab | All retrieval modes at Recall@5 1.000 on a 12-document corpus (saturation); query rewrite lowered MRR to 0.986 from 1.000; unanswerable questions refused by threshold | D5; M2 threshold refusal (FR-10) |
 | browser-agent-lab | Demo tasks completed in 4 steps and 2 steps with independent verifier passing both; impossible goal stopped after 3 repeated failures; budget units consumed 61/200 and 27/200 on the passing runs | D2, D7; M3 limits and verifier; TSD operational limits |
