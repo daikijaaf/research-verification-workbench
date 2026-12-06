@@ -1,5 +1,17 @@
 # Agent Workbench for Research and Verification: Documentation Set
 
+> **Migrated (2026-12-06).** This standalone documentation set is no
+> longer maintained as a separate product. Each agent project now
+> generates its own documentation set automatically, from its own
+> code, configuration and measured results, on every run: see
+> `docs/generated/` (BRD, PRD, SDD, TSD and a traceability matrix) in
+> [rag-eval-lab](https://github.com/daikijaaf/rag-eval-lab),
+> [multi-agent-langgraph-lab](https://github.com/daikijaaf/multi-agent-langgraph-lab),
+> [browser-agent-lab](https://github.com/daikijaaf/browser-agent-lab) and
+> [autonomous-baseline-agent](https://github.com/daikijaaf/autonomous-baseline-agent),
+> each regenerable with `python generate_docs.py` in that project.
+> This repository is kept, archived, as the original worked example.
+
 > This is a fictional scenario written for documentation practice. The
 > company, customers and market figures are illustrative. The three
 > prototype components and their measured results are real and linked.
